@@ -933,7 +933,7 @@
         </div>
         <h2 style="font-size: 2rem; margin-bottom: 26px;">קבע/י איתי פגישת יעוץ מתנה</h2>
 
-        <form action="https://formsubmit.co/israelshlomo855@gmail.com" method="POST">
+        <form id="contactForm" action="https://formsubmit.co/israelshlomo855@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="פנייה חדשה מהאתר - סאן אזולאי" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" id="nextUrl" value="" />
@@ -991,6 +991,35 @@
     // 0. Set Thank You Page URL Dynamically
     document.getElementById('nextUrl').value = window.location.origin + '/thanks.html';
 
+
+
+    const contactForm = document.getElementById('contactForm');
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = contactForm.querySelector('button[type="submit"]');
+  btn.textContent = 'שולח...';
+  btn.disabled = true;
+
+  // המרת הטופס לפורמט מהיר ושליחה ברקע
+  const ajaxUrl = contactForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  const body = new URLSearchParams(new FormData(contactForm));
+
+  fetch(ajaxUrl, {
+    method: 'POST',
+    body: body,
+    headers: { 'Accept': 'application/json' },
+    keepalive: true
+  }).catch(() => {});
+
+  // מעבר מהיר לדף התודה בזמן שהמייל נשלח ברקע
+  setTimeout(() => {
+    window.location.href = 'thanks.html';
+  }, 600);
+});
+
+
+
+    
     // 1. Scroll Progress Bar
     const progressBar = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
