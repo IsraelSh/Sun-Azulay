@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sun Azulay | סאן אזולאי — מאמנת מנטלית</title>
+  <link rel="icon" type="image/png" href="images/sun.png" />
+  <link rel="apple-touch-icon" href="images/sun.png" />
   <meta name="description" content="התכנית לאנשים שרוצים להפוך את הבלתי אפשרי למציאות בשטח. אימון מנטלי ואבחון מקצועי עם סאן אזולאי." />
 
   <!-- Modern Clean Fonts -->
@@ -379,23 +381,31 @@
       cursor: default;
     }
 
-    .imp-status {
+   .imp-status {
       color: #e11d48;
       font-weight: 700;
       white-space: nowrap;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
       background: rgba(225, 29, 72, 0.08);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
+      min-width: 105px;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .imp-item:hover .imp-status {
-      text-decoration: line-through;
-      color: var(--accent);
-      background: rgba(14, 165, 233, 0.14);
-      transform: scale(0.96);
+      color: #0284c7;
+      background: rgba(14, 165, 233, 0.16);
+      font-size: 0;
     }
 
+    .imp-item:hover .imp-status::after {
+      content: "זה אפשרי!";
+      font-size: 1rem;
+    }
     .truth-box {
       padding: 42px 28px;
       text-align: center;
