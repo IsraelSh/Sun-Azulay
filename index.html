@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun Azulay | סאן אזולאי — מאמנת מנטלית</title>
+  <meta name="description" content="התכנית לאנשים שרוצים להפוך את הבלתי אפשרי למציאות בשטח. אימון מנטלי ואבחון מקצועי עם סאן אזולאי." />
+
+  <!-- Modern Clean Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Syne:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --text-dim: #475569;
+      --accent: #0284c7;
+      --accent-bright: #0ea5e9;
+      --accent-glow: rgba(14, 165, 233, 0.22);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(14, 165, 233, 0.5);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 35%, rgba(14, 165, 233, 0.09), transparent 38%),
+        linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .en-display {
+      font-family: 'Syne', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.02em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1220px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+      z-index: 2000;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.6);
+      transition: width 0.08s linear;
+    }
+
+    /* Interactive Spotlight Surface */
+    .glow-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(14, 165, 233, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px -12px rgba(14, 165, 233, 0.18);
+      transform: translateY(-4px);
+    }
+
+    /* 3D Tilt Frame for Images */
+    .tilt-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.07);
+      transition: transform 0.25s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tilt-frame:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 50px rgba(14, 165, 233, 0.18);
+    }
+
+    .tilt-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tilt-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Shimmer Futuristic Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      font-family: 'Heebo', sans-serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn:hover::after {
+      left: 140%;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-glass:hover {
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+
+    .brand:hover img {
+      transform: rotate(45deg);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      transition: 0.25s ease;
+    }
+
+    .socials a:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px var(--accent-glow);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.06;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #0f172a 30%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-en {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      font-size: 1.22rem;
+      color: var(--text-dim);
+      margin-bottom: 34px;
+      max-width: 520px;
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .sec-head .en-display {
+      color: var(--accent);
+      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      font-weight: 600;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    /* Explained */
+    .explained-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .explained-card {
+      padding: 22px 26px;
+      border-right: 4px solid var(--accent-bright);
+    }
+
+    /* Impossible Interactive Matrix */
+    .impossible-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .imp-item {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: default;
+    }
+
+    .imp-status {
+      color: #e11d48;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .imp-item:hover .imp-status {
+      text-decoration: line-through;
+      color: var(--accent);
+      background: rgba(14, 165, 233, 0.14);
+      transform: scale(0.96);
+    }
+
+    .truth-box {
+      padding: 42px 28px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(224, 242, 254, 0.7));
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 24px;
+    }
+
+    /* Contradictions */
+    .contra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contra-card {
+      padding: 20px 22px;
+      font-weight: 500;
+    }
+
+    .contra-card::before {
+      content: "# ";
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    /* 6 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-media {
+      height: 190px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .step-card:hover .step-media img {
+      transform: scale(1.07);
+    }
+
+    .step-body {
+      padding: 24px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 14px;
+      transition: 0.3s ease;
+    }
+
+    .step-card:hover .step-num {
+      background: var(--accent-bright);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+      transform: scale(1.1);
+    }
+
+    /* Destination */
+    .destination-panel {
+      margin-top: 64px;
+      padding: 52px 36px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(2, 132, 199, 0.22);
+    }
+
+    .destination-panel p {
+      max-width: 780px;
+      margin: 18px auto 0;
+      font-size: 1.12rem;
+      color: #e0f2fe;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .about-sticky {
+      position: sticky;
+      top: 96px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.06rem;
+      color: var(--text);
+    }
+
+    /* Contact Form */
+    .form-panel {
+      padding: 38px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      transition: 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+      background: #fff;
+    }
+
+    /* Quote */
+    .quote-sec {
+      text-align: center;
+      padding: 110px 0;
+      background:
+        linear-gradient(rgba(248, 250, 252, 0.84), rgba(248, 250, 252, 0.92)),
+        url('images/plane.avif') center/cover no-repeat;
+      border-top: 1px solid var(--border);
+    }
+
+    .quote-sec blockquote {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 2.2rem);
+      max-width: 840px;
+      margin: 0 auto 18px;
+      direction: ltr;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .split,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-sticky {
+        position: static;
+      }
+
+      .socials {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <img src="images/sun.avif" alt="Sun Azulay Logo" />
+        <div>
+          <div class="brand-title">סאן אזולאי | Sun Azulay</div>
+          <div class="brand-sub">מאמנת מנטלית • Mental Coach</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <div class="socials">
+          <!-- WhatsApp -->
+ 	 <a href="https://wa.me/message/W23OAWXEYLKVB1" target="_blank" aria-label="WhatsApp">
+   		 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-			linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 			1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  	</a>
+  	<!-- Instagram -->
+  	<a href="https://instagram.com/whats_your_biggest_dream?igshid=NTc4MTIwNjQ2YQ==" target="_blank" aria-label="Instagram">
+    		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-		linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 			11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  	</a>
+ 	<!-- Facebook -->
+  	<a href="https://www.facebook.com/sun.azulay?mibextid=9R9pXO" target="_blank" aria-label="Facebook">
+    	<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-			linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  	</a>
+        </div>
+        <a href="#contact" class="btn btn-glass">Book It Now — בואו נדבר</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="en-display hero-en">Let's Fly • Unlock Your Potential</div>
+        <h1>בואו נעוף.</h1>
+        <p class="hero-lead">
+          התכנית לאנשים שרוצים להפוך את ה"בלתי אפשרי" למציאות בשטח.
+        </p>
+        <a href="#contact" class="btn">Book It Now — לפגישת יעוץ מתנה ←</a>
+      </div>
+
+      <div class="tilt-frame">
+        <img src="images/inside.avif" alt="סאן אזולאי בקוקפיט" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mental Training Explained -->
+  <section id="explained" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>מה זה אימון מנטלי?</h2>
+        <div class="en-display">Mental Training. Explained.</div>
+      </div>
+
+      <div class="split">
+        <div class="explained-list">
+          <div class="glow-card explained-card">
+            אימון מנטלי זה להכיר בעובדה <strong>ששינוי בכל אספקט בחיינו הוא אמיתי ואפשרי</strong>, גם אם אתם לא מאמינים או רואים איך. זה קורה כרגע, אנשים עושים את זה כל יום.
+          </div>
+          <div class="glow-card explained-card">
+            אימון מנטלי זה לאמן את <strong>המח הפרטי שלך</strong> שבנוי כמו שריר + סלחו לי על הביטוי, הוא ״בן זונה״ ייחודי, הישרדותי ומתוחכם – לבטל דפוסים, חסמים ואמונות שמונעים ממך להשיג את החיים שאת/ה בשיא הפוטנציאל יכולים לחיות.
+          </div>
+          <div class="glow-card explained-card">
+            אימון מנטלי זה לפתח <strong>חוצפה לצאת לשטח</strong> ולעשות פעולות שבאמת יקדמו אותך לעבר החיים האלו, גם אם זה אומר שיהיו טעויות וכישלונות בדרך – ויהיו.
+          </div>
+          <div class="glow-card explained-card">
+            אימון מנטלי זה לחיות <strong>חיים מלאים מתוך הגשמה וסיפוק</strong> ולא מתוך תחושת התפשרות, פספוס ומרמור.
+          </div>
+        </div>
+
+        <div class="tilt-frame">
+          <img src="images/sunview.avif" alt="סאן אזולאי" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- It's Impossible -->
+  <section class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>כמה פעמים שמעתם את המילים:</h2>
+        <div class="en-display">It's Impossible.</div>
+      </div>
+
+      <div class="impossible-grid">
+        <div class="glow-card imp-item"><span>מה שאתה רוצה</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>הזוגיות שאת רוצה</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>האוטופיה שאתה מדמיין</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>הקריירה שחלמת עליה</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>המיזם שאתה עובד עליו</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>השקעה בלי עוקץ</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>ההון שאתה מגייס</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>הגוף שאת רוצה</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>לשלב קריירה ומשפחה</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>אישה נשית בעולם גברי</span><span class="imp-status">לא אפשרי.</span></div>
+        <div class="glow-card imp-item"><span>גבר אמיתי שמביע רגשות</span><span class="imp-status">לא אפשרי.</span></div>
+      </div>
+
+      <div class="truth-box glow-card">
+        <div class="en-display" style="color: var(--accent); font-size: 1.45rem; font-weight: 600; margin-bottom: 6px;">
+          Sounds Familiar? Is It The Truth?
+        </div>
+        <h3 style="font-size: 2rem;">האם זו האמת?</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Make The Desired a Reality -->
+  <section class="reveal">
+    <div class="wrap split">
+      <div>
+        <div class="en-display" style="color: var(--accent); font-size: 1.5rem; font-weight: 600; margin-bottom: 6px;">
+          Make The Desired a Reality.
+        </div>
+        <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 20px;">
+          להפוך את הרצוי למצוי בחייך – זה אפשרי
+        </h2>
+        <p style="font-size: 1.12rem; margin-bottom: 18px; color: var(--text);">
+          במודע או לא, להפוך לטייסת מטוסי מנהלים היה הדבר הכי "לא אפשרי" שמצאתי. כשזה הפך אפשרי: מנועי הסילון לא הפסיקו ללחוש לי – <strong style="color: var(--accent);">"תפיצי את זה לעולם."</strong>
+        </p>
+        <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;">
+          מה ה"לא אפשרי" שלכם היום?
+        </p>
+        <p style="color: var(--text-dim);">
+          אבחון מנטלי מקצועי + 6 מפגשים או פחות הם הצעד הראשון שמפריד ביניכם לבין ה"לא אפשרי" שלכם.
+        </p>
+      </div>
+
+      <div class="tilt-frame">
+        <img src="images/SKATE.avif" alt="להפוך את הרצוי למצוי" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Take Off / Diagnosis -->
+  <section id="diagnosis" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>ההמראה — אבחון מנטלי מקצועי</h2>
+        <div class="en-display">It's Time for Your Take Off.</div>
+      </div>
+
+      <div class="split" style="margin-bottom: 48px;">
+        <div style="display: grid; gap: 16px; font-size: 1.08rem;">
+          <p>לצערנו גם האנשים <strong>המודעים לעצמם ביותר</strong> לא יכולים לדעת איך הם נראים מהצד ומה הם לא יודעים על עצמם.</p>
+          <p>לרוב, אנחנו לא נקלוט איך אנחנו מתנהלים ביום-יום שמרחיק מאיתנו את המטרה שלשמה התכנסנו. לא בכוונה, אנחנו הרבה פעמים <strong>דופקים את העניין, עוד לפני שהוא התחיל</strong>.</p>
+          <p>אתם רוצים <strong>תוצאות כבר אתמול</strong> ולכן במקום לבזבז זמן קליניקה יקר, האבחון המנטלי מאפשר לי להעמיק בסיפור חייכם וללמוד להכיר אתכם יותר טוב מאשר אתם מכירים את עצמכם.</p>
+        </div>
+
+        <div class="tilt-frame">
+          <img src="images/view1.avif" alt="אבחון מנטלי מקצועי" />
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.4rem;">נזקק את הסתירות שמנהלות אתכם, כמו:</h3>
+      <div class="contra-grid">
+        <div class="glow-card contra-card">אני רוצה להצליח, רק לא מנסה.</div>
+        <div class="glow-card contra-card">אני רוצה להעז, רק מפחדת להיכשל.</div>
+        <div class="glow-card contra-card">אני יודע מה אני שווה, זה רק לא יוצא החוצה.</div>
+        <div class="glow-card contra-card">אני מתכננת לעשות משהו, רק ברגע האמת פועלת אחרת.</div>
+        <div class="glow-card contra-card">יש בי המון פוטנציאל, רק אני לא רואה את זה בחשבון הבנק שלי.</div>
+        <div class="glow-card contra-card">אני אדם נדיר, רק אנשים לא יודעים את זה.</div>
+      </div>
+
+      <p style="margin-top: 24px; color: var(--accent); font-weight: 600;">
+        ובקיצור: נזהה מטרות, רצונות, פחדים ותסכולים – בעצם מה שנקרא בשפה המקצועית: מאיצי וחסמי פוטנציאל מרכזיים.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6 Steps / Cruise -->
+  <section id="steps" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>השיוט — 6 מפגשים לשינוי</h2>
+        <div class="en-display">Notice The Change From Day One.</div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step1.avif" alt="שלב 1" /></div>
+          <div class="step-body">
+            <div class="step-num">1</div>
+            <p><strong>נדייק את ממצאי האבחון המנטלי</strong> ונקפוץ בין הגרסה הנוכחית לגרסה העתידית שלך בעזרת הדמיה – כלי ייחודי בו הדרימרים הגדולים של החיים עושים שימוש באופן קבוע.</p>
+          </div>
+        </div>
+
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step2.avif" alt="שלב 2" /></div>
+          <div class="step-body">
+            <div class="step-num">2</div>
+            <p><strong>נגדיר את ״הישג הפריצה״</strong> עבורו שווים הזמן והכסף שלכם. זהו הצעד הראשון אותו אתם לא מצליחים לקחת כבר מי יודע כמה שנים ע"י זיהוי וטיפול בדפוס המחסום המרכזי המונע ממנו לקרות.</p>
+          </div>
+        </div>
+
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step3.avif" alt="שלב 3" /></div>
+          <div class="step-body">
+            <div class="step-num">3</div>
+            <p><strong>נזהה את האמונה המגבילה המרכזית</strong> שמשאירה אותך מאחור ומשפיעה עליך בכל תחומי החיים – יש מצב שנצטרך כאן טישו.</p>
+          </div>
+        </div>
+
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step4.avif" alt="שלב 4" /></div>
+          <div class="step-body">
+            <div class="step-num">4</div>
+            <p><strong>נטמיע אמונה חדשה</strong> המגיעה מתוך ביטחון עצמי בלתי תלוי בעזרת כלים לבניית חוצפה ואומץ לבצע בשטח תוך הגעה לעוררות אופטימלית ושמירה על הנפש.</p>
+          </div>
+        </div>
+
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step5.avif" alt="שלב 5" /></div>
+          <div class="step-body">
+            <div class="step-num">5</div>
+            <p><strong>נתחקר ונלמד איך משפרים ביצועים בזמן אמת</strong>, נטפל בחרדת ביצוע ופרפקציוניזם במקרה הצורך בעזרת כלים לתודעה סומכת – כאן היקום כבר מתחיל לעבוד עבורך.</p>
+          </div>
+        </div>
+
+        <div class="glow-card step-card">
+          <div class="step-media"><img src="images/step6.avif" alt="שלב 6" /></div>
+          <div class="step-body">
+            <div class="step-num">6</div>
+            <p><strong>נוציא את נשק יום הדין</strong> הפשוט אך גאוני שייקח אותך למצב של הצלחה בלתי נמנעת.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="destination-panel">
+        <div class="en-display" style="font-size: 1.7rem; color: #7dd3fc;">The Destination.</div>
+        <h2 style="font-size: 2.3rem;">החלום</h2>
+        <p>
+          מה אתם בדיוק רוצים ואיך משיגים יתבהר, הכלים והמיומנויות בהם יש להשתמש יתבהרו, החסמים והקשיים יהפכו לידידים שאפשר לנצח יחד איתם ותוכלו לשכפל את כל זה שוב ושוב בכל מערכת יחסים, מטרה או אספקט בחייכם וליצור את החיים המלאים עבורם נועדתם.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me -->
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>מסר בונוס דרך הסיפור שלי</h2>
+        <div class="en-display">About Me. My Message.</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-sticky">
+          <div class="tilt-frame">
+            <img src="images/about.avif" alt="סאן אזולאי" />
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p><strong>קוראים לי סאן אזולאי. אני בת 28.</strong> לא גדלתי עם כפית של זהב בפה. יש לי משפחה מהממת – אחות תאומה הורסת את הבריאות (לא, אנחנו לא זהות), אח מנתח מוח והורים של הלייף! אבא אריה ואימא לביאה. ובכל זאת אני אומרת לכם – עשיתי הכל ב-10 אצבעות.</p>
+
+          <p>עבדתי בכל מיני עבודות הזויות מגיל 15 עד שהפכתי לטייסת שאני היום – זה התחיל כמחלקת עיתונים, המשיך למאבטחת אוניות נופש, משם לעוזרת אישית ויועצת לאיש עסקים וטייס ערבי מולטי, התגלגל למגייסת כספים, יועצת מקצועית וראש צוות מתמחים אמריקאים בחברת סטארטאפ לטיסות פרטיות, עבר למדריכת טיסה בארה"ב וכיום אני טייסת מקצועית על מטוסי מנהלים המטיסים צוותים רפואיים, איברים להשתלות ואנשי עסקים.</p>
+
+          <p>נשמע מיקס מוזר? אולי. אבל אני יודעת שתמיד הלכתי אחרי התשוקות שלי – אחרי משהו שראיתי בו פוטנציאל גדול מהחיים וזה אף פעם לא אכזב אותי. תמיד יצאתי עם שיעורים שלא הייתי מקבלת בשום מקום אחר. זו היום השקפת העולם שלי על כל חוויה שאנחנו מגיעים אליה כי לתפיסתי בחיים דבר מוביל לדבר ולבסוף למקום בו כל אחד מאיתנו נמצא היום.</p>
+
+          <p>נולדתי בבת גלים, גדלתי ברמת ישי. קראו לי ילדה "מעופפת", חולמנית – אז שנאתי לשמוע את זה. היום אני יודעת שזה כוח העל שלי. אולי חלק יופתעו לשמוע – התכונה הכי מוזרה שיש לכל אחד מאיתנו באופן פרדוקסלי מסתירה בתוכה את כוח העל שלנו. כי מבחוץ באמת ריחפתי לי 90% מהזמן. בהיתי, מכירים את האנשים שמתנתקים? זו אני.</p>
+
+          <p>היום אני יודעת שדמיינתי, חשבתי, ראיתי 10 מהלכים קדימה, חיפשתי לבעיות מהחיים פתרונות, בניתי תכנית, חשבתי איך יוצרים יש מאין, איך להפוך את הבלתי אפשרי לאפשרי. היום אני מודעת לזה שזה מה שאני עושה כשאני מעופפת לי, אז לא היה אף אחד שיספר לי – בעיקר כעסתי על עצמי ששוב תפסו אותי מעופפת וניסיתי להתאמן על איך זה לא קורה שוב. ככה בדיוק גבירותיי ורבותיי אנחנו קוברים את כוח העל שלנו. אני אישית נלחמתי כדי לא לקבור אותו, להחזיר אותו מהמתים, ידעתי שבעזרתו אני מסוגלת להכל אם רק תהיה לי משימה ראויה בעיניי וסביבה בריאה.</p>
+
+          <p>מאז שאני טייסת אני קוראת המון ספרים, שומעת הרצאות וחוקרת איך אפשר להגיע למיצוי הפוטנציאל האישי שלי תוך שמירה על האדם שאני ולא רק מכונת התוצאות שאני – בעצם רציתי ללמוד איך לאזן בין השניים כי הבנתי שלפחות עבורי לאורך זמן אחד לא יוכל להתקיים בלי השני.</p>
+
+          <p>אני פוגשת במסעות שלי בארץ וברחבי העולם המון אנשים בעלי כישרונות ויכולות רבים שבכל זאת נשארים בינוניים. זה לא נתפס בעיניי. זה אחד הדברים שהכי קשה לי לראות. כי אני יודעת מה דרוש כדי להצליח. כי אני עשיתי את זה. ואני מרגישה שתפקיד חיי הוא להעביר את זה הלאה. אני גם מרגישה שזה לא כיף לבד, שאני רוצה לחלוק את זה, שאני רוצה להוביל אנשים יד ביד לעבר החיים שהם ראויים להם כי אני נשבעת לכם – כל מה שאתם חולמים עליו אפשרי וגם אם התבלבלתם וטעיתם בחלום אחד, הכל בסדר, זה קרה לי לא מעט.</p>
+
+          <p>עדיף לצאת לדרך, לגלות מה לא מסתדר לי שם כמה שיותר מוקדם ולמצוא חלום חדש, מתאים יותר, מאשר לחיות כל החיים בתחושת החמצה של מה אם הייתי מעז. תחושה שמובילה למרמור ← שמובילה לאלימות ותסכול ← שמובילים ל"מילוי הבור" בעזרת בריחות ועזרים חיצוניים ← שמובילים לקשיים כלכליים ← שמובילים למלחמת הישרדות עבורה מתיש ולא כיף לקום בבוקר.</p>
+
+          <p><strong style="color: var(--accent);">התפקיד שלי הוא שיהיה לכם כיף לקום בבוקר.</strong> שתדעו שכל העולם פרוס בפניכם. שתדעו שאתם יכולים לכבוש כל יעד שאתם שמים את הפוקוס והכוונות עליו אם תהיו מוכנים לשלם את המחירים הדרושים. שתדעו שראיתי את כל סוגי האנשים עפים ולכן אני יודעת שגם אתם יכולים.</p>
+
+          <p style="font-size: 1.2rem; font-weight: 700; margin-top: 28px;">
+            מוגש באהבה גדולה,<br />סאן.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form (Netlify Ready) -->
+  <section id="contact" class="reveal">
+    <div class="wrap split">
+      <div class="glow-card form-panel">
+        <div class="en-display" style="font-size: 1.65rem; color: var(--accent); font-weight: 600; margin-bottom: 6px;">
+          Book It Now. Thank Me Later.
+        </div>
+        <h2 style="font-size: 2rem; margin-bottom: 26px;">קבע/י איתי פגישת יעוץ מתנה</h2>
+
+        <form name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact" />
+
+          <div class="field">
+            <label for="first-name">* שם פרטי</label>
+            <input type="text" id="first-name" name="first_name" required />
+          </div>
+
+          <div class="field">
+            <label for="last-name">* שם משפחה</label>
+            <input type="text" id="last-name" name="last_name" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">* טלפון</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+
+          <div class="field">
+            <label for="message">מה ה"לא אפשרי" שלך? (אופציונלי)</label>
+            <textarea id="message" name="message" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%; padding: 15px;">
+            שליחה וקביעת פגישה ←
+          </button>
+        </form>
+      </div>
+
+      <div class="tilt-frame">
+        <img src="images/clouds.avif" alt="קביעת פגישת יעוץ מתנה" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Steve Jobs Quote -->
+  <section class="quote-sec">
+    <div class="wrap">
+      <blockquote>
+        "If you haven't found it yet, keep looking. Don't settle. As with all matters of the heart, you will know when you find it."
+      </blockquote>
+      <div class="en-display" style="color: var(--accent); font-weight: 600;">— Steve Jobs</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © 2026 Sun Azulay | סאן אזולאי — מאמנת מנטלית. כל הזכויות שמורות.
+    </div>
+  </footer>
+
+  <!-- Interactive Effects Script -->
+  <script>
+    // 1. Scroll Progress Bar
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+    });
+
+    // 2. Mouse-Tracking Spotlight Glow on Cards
+    document.querySelectorAll('.glow-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Subtle 3D Tilt on Image Frames
+    document.querySelectorAll('.tilt-frame').forEach((frame) => {
+      frame.addEventListener('mousemove', (e) => {
+        const rect = frame.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        frame.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      frame.addEventListener('mouseleave', () => {
+        frame.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      });
+    });
+
+    // 4. Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
